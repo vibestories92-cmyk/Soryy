@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>I'm Sorry 🤍</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffc0cb, #ff9ecb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  transition: 0.5s;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4f81;
+  font-size: 20px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background-color: #ff4f81;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #ff2f6d;
+  transform: scale(1.05);
+}
+
+.teddy {
+  width: 90px;
+  margin-bottom: 15px;
+}
+
+.heart {
+  position: absolute;
+  color: #ff4f81;
+  animation: float 6s linear infinite;
+  z-index: 1;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.glow {
+  animation: glowEffect 1s ease-in-out infinite alternate;
+}
+
+@keyframes glowEffect {
+  from { box-shadow: 0 0 10px #ff4f81; }
+  to { box-shadow: 0 0 25px #ff2f6d; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <img src="teddy.png" class="teddy">
+  <h1>I’m really, truly sorry… 💔</h1>
+  <button onclick="next()">Next</button>
+</div>
+
+<script>
+let texts = [
+"I never meant to hurt you.",
+"You mean more to me than I can explain. 🤍",
+"I promise I’ll do better. I’ll be better."
+];
+
+let index = 0;
+
+function next() {
+  if(index < texts.length){
+    document.getElementById("box").innerHTML =
+      "<img src='teddy.png' class='teddy'>" +
+      "<h1>" + texts[index] + "</h1>" +
+      "<button onclick='next()'>Next</button>";
+    index++;
+  } else {
+    forgivePage();
+  }
+}
+
+function forgivePage(){
+  document.getElementById("box").innerHTML =
+    "<img src='teddy.png' class='teddy'>" +
+    "<h1>Will you forgive me? 🥺</h1>" +
+    "<button onclick='forgiven()'>Yes, I forgive you ❤️</button>";
+}
+
+function forgiven(){
+  document.getElementById("box").classList.add("glow");
+  document.getElementById("box").innerHTML =
+    "<img src='teddy.png' class='teddy'>" +
+    "<h1>I love you… always. 🧸💕</h1>";
+  
+  for(let i=0; i<50; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*25 + 15) + "px";
+    heart.style.animationDuration = (Math.random()*3 + 2) + "s";
+    document.body.appendChild(heart);
+  }
+}
+
+for(let i=0; i<25; i++){
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20 + 10) + "px";
+  heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
